@@ -1,0 +1,16 @@
+export const customerGrowthData = [
+  { date: "Dec 01", newCustomers: 42, totalCustomers: 8120 },
+  { date: "Dec 02", newCustomers: 56, totalCustomers: 8176 },
+  { date: "Dec 03", newCustomers: 48, totalCustomers: 8224 },
+  { date: "Dec 04", newCustomers: 65, totalCustomers: 8289 },
+  { date: "Dec 05", newCustomers: 52, totalCustomers: 8341 },
+  { date: "Dec 06", newCustomers: 74, totalCustomers: 8415 },
+  { date: "Dec 07", newCustomers: 61, totalCustomers: 8476 },
+  { date: "Dec 08", newCustomers: 58, totalCustomers: 8534 },
+  { date: "Dec 09", newCustomers: 69, totalCustomers: 8603 },
+  { date: "Dec 10", newCustomers: 83, totalCustomers: 8686 },
+  { date: "Dec 11", newCustomers: 72, totalCustomers: 8758 },
+  { date: "Dec 12", newCustomers: 91, totalCustomers: 8849 },
+  { date: "Dec 13", newCustomers: 78, totalCustomers: 8927 },
+  { date: "Dec 14", newCustomers: 96, totalCustomers: 9023 },
+];

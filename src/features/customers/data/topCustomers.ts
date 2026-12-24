@@ -1,0 +1,42 @@
+export const topCustomers = [
+  {
+    id: "CUS-001",
+    name: "Aarav Sharma",
+    email: "aarav.sharma@example.com",
+    orders: 28,
+    totalSpent: 184500,
+    status: "Loyal",
+  },
+  {
+    id: "CUS-002",
+    name: "Priya Mehta",
+    email: "priya.mehta@example.com",
+    orders: 24,
+    totalSpent: 156800,
+    status: "Loyal",
+  },
+  {
+    id: "CUS-003",
+    name: "Rohan Verma",
+    email: "rohan.verma@example.com",
+    orders: 19,
+    totalSpent: 128400,
+    status: "Active",
+  },
+  {
+    id: "CUS-004",
+    name: "Ananya Iyer",
+    email: "ananya.iyer@example.com",
+    orders: 16,
+    totalSpent: 112600,
+    status: "Active",
+  },
+  {
+    id: "CUS-005",
+    name: "Vikram Patel",
+    email: "vikram.patel@example.com",
+    orders: 12,
+    totalSpent: 94600,
+    status: "At Risk",
+  },
+];
