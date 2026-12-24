@@ -1,12 +1,7 @@
-import ThemeSwitcher from "./components/common/ThemeSwitcher";
+import AppRouter from "./app/router/AppRouter";
 
 const App = () => {
-  return (
-    <>
-      <div>App</div>
-      <ThemeSwitcher />
-    </>
-  );
+  return <AppRouter />;
 };
 
 export default App;
