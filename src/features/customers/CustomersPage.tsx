@@ -4,8 +4,21 @@ import CustomerKpiSection from "./components/CustomerKpiSection";
 import CustomerGrowthChart from "./components/CustomerGrowthChart";
 import CustomerSegmentation from "./components/CustomerSegmentation";
 import TopCustomersTable from "./components/TopCustomersTable";
+import {
+  useCustomerMetrics,
+  useCustomerGrowth,
+  useCustomerSegmentation,
+  useTopCustomers,
+} from "./hooks/useCustomersQueries";
+import ErrorState from "../../components/common/ErrorState";
+import LoadingState from "../../components/common/LoadingState";
 
 const CustomersPage = () => {
+  const metricsQuery = useCustomerMetrics();
+  const growthQuery = useCustomerGrowth();
+  const segmentationQuery = useCustomerSegmentation();
+  const topCustomersQuery = useTopCustomers();
+
   return (
     <Box>
       <Stack spacing={3}>
@@ -31,13 +44,60 @@ const CustomersPage = () => {
           <DashboardToolbar />
         </Box>
 
-        <CustomerKpiSection />
+        {metricsQuery.isPending ? (
+          <LoadingState message="Loading customer metrics..." minHeight={120} />
+        ) : metricsQuery.isError ? (
+          <ErrorState
+            title="Unable to load customer metrics"
+            onRetry={() => {
+              void metricsQuery.refetch();
+            }}
+          />
+        ) : (
+          <CustomerKpiSection metrics={metricsQuery.data ?? []} />
+        )}
 
-        <CustomerGrowthChart />
+        {growthQuery.isPending ? (
+          <LoadingState message="Loading customer growth..." minHeight={120} />
+        ) : growthQuery.isError ? (
+          <ErrorState
+            title="Unable to load customer growth"
+            onRetry={() => {
+              void growthQuery.refetch();
+            }}
+          />
+        ) : (
+          <CustomerGrowthChart data={growthQuery.data ?? []} />
+        )}
 
-        <CustomerSegmentation />
+        {segmentationQuery.isPending ? (
+          <LoadingState message="Loading customer segmentation..." minHeight={120} />
+        ) : segmentationQuery.isError ? (
+          <ErrorState
+            title="Unable to load customer segmentation"
+            onRetry={() => {
+              void segmentationQuery.refetch();
+            }}
+          />
+        ) : (
+          <CustomerSegmentation
+            customerTypes={segmentationQuery.data?.customerTypes ?? []}
+            customerSegments={segmentationQuery.data?.customerSegments ?? []}
+          />
+        )}
 
-        <TopCustomersTable />
+        {topCustomersQuery.isPending ? (
+          <LoadingState message="Loading top customers..." minHeight={120} />
+        ) : topCustomersQuery.isError ? (
+          <ErrorState
+            title="Unable to load top customers"
+            onRetry={() => {
+              void topCustomersQuery.refetch();
+            }}
+          />
+        ) : (
+          <TopCustomersTable customers={topCustomersQuery.data ?? []} />
+        )}
       </Stack>
     </Box>
   );

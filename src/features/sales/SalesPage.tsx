@@ -4,8 +4,16 @@ import SalesKpiSection from "./components/SalesKpiSection";
 import SalesTrendChart from "./components/SalesTrendChart";
 import SalesBreakdown from "./components/SalesBreakdown";
 import TopProductsTable from "./components/TopProductsTable";
+import { useSalesBreakdown, useSalesKpiMetrics, useSalesTrend, useTopProducts } from "./hooks/useSalesQueries";
+import ErrorState from "../../components/common/ErrorState";
+import LoadingState from "../../components/common/LoadingState";
 
 const SalesPage = () => {
+  const salesKpiQuery = useSalesKpiMetrics();
+  const salesTrendQuery = useSalesTrend();
+  const salesBreakdownQuery = useSalesBreakdown();
+  const topProductsQuery = useTopProducts();
+
   return (
     <Box>
       <Stack spacing={3}>
@@ -32,13 +40,62 @@ const SalesPage = () => {
           <DashboardToolbar />
         </Box>
 
-        <SalesKpiSection />
+        {salesKpiQuery.isLoading ? (
+          <LoadingState message="Loading metrics..." minHeight={120} />
+        ) : salesKpiQuery.isError ? (
+          <ErrorState
+            title="Unable to load metrics"
+            onRetry={() => {
+              void salesKpiQuery.refetch();
+            }}
+          />
+        ) : (
+          <>
+            <SalesKpiSection metrics={salesKpiQuery.data ?? []} />
+          </>
+        )}
 
-        <SalesTrendChart />
+        {salesTrendQuery.isLoading ? (
+          <LoadingState message="Loading trend data..." minHeight={120} />
+        ) : salesTrendQuery.isError ? (
+          <ErrorState
+            title="Unable to load trend data"
+            onRetry={() => {
+              void salesTrendQuery.refetch();
+            }}
+          />
+        ) : (
+          <SalesTrendChart data={salesTrendQuery.data ?? []} />
+        )}
 
-        <SalesBreakdown />
+        {salesBreakdownQuery.isLoading ? (
+          <LoadingState message="Loading breakdown data..." minHeight={120} />
+        ) : salesBreakdownQuery.isError ? (
+          <ErrorState
+            title="Unable to load breakdown data"
+            onRetry={() => {
+              void salesBreakdownQuery.refetch();
+            }}
+          />
+        ) : (
+          <SalesBreakdown
+            categoryData={salesBreakdownQuery.data?.categories ?? []}
+            channelData={salesBreakdownQuery.data?.channels ?? []}
+          />
+        )}
 
-        <TopProductsTable />
+        {topProductsQuery.isLoading ? (
+          <LoadingState message="Loading top products..." minHeight={120} />
+        ) : topProductsQuery.isError ? (
+          <ErrorState
+            title="Unable to load top products"
+            onRetry={() => {
+              void topProductsQuery.refetch();
+            }}
+          />
+        ) : (
+          <TopProductsTable products={topProductsQuery.data ?? []} />
+        )}
       </Stack>
     </Box>
   );

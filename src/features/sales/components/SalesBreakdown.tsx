@@ -13,13 +13,18 @@ import {
 } from "recharts";
 import { salesByCategory, salesByChannel } from "../data/salesBreakdownData";
 
+interface SalesBreakdownProps {
+  categoryData: typeof salesByCategory;
+  channelData: typeof salesByChannel;
+}
+
 const formatCurrency = (value: number) =>
   `₹${new Intl.NumberFormat("en-IN", {
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(value)}`;
 
-const SalesBreakdown = () => {
+const SalesBreakdown = ({ categoryData, channelData }: SalesBreakdownProps) => {
   const theme = useTheme();
 
   const categoryColors = [
@@ -58,7 +63,7 @@ const SalesBreakdown = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
-                    data={salesByCategory}
+                    data={categoryData  }
                     dataKey="revenue"
                     nameKey="category"
                     cx="50%"
@@ -67,7 +72,7 @@ const SalesBreakdown = () => {
                     outerRadius={100}
                     paddingAngle={3}
                   >
-                    {salesByCategory.map((entry, index) => (
+                    {categoryData.map((entry, index) => (
                       <Cell key={entry.category} fill={categoryColors[index % categoryColors.length]} />
                     ))}
                   </Pie>
@@ -85,7 +90,7 @@ const SalesBreakdown = () => {
             </Box>
 
             <Stack spacing={1}>
-              {salesByCategory.map((item, index) => (
+              {categoryData.map((item, index) => (
                 <Stack
                   key={item.category}
                   direction="row"
@@ -128,7 +133,7 @@ const SalesBreakdown = () => {
 
             <Box sx={{ width: "100%", height: 320 }}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={salesByChannel} layout="vertical" margin={{ top: 10, right: 20, left: 10, bottom: 10 }}>
+                <BarChart data={channelData} layout="vertical" margin={{ top: 10, right: 20, left: 10, bottom: 10 }}>
                   <CartesianGrid stroke={theme.palette.divider} strokeDasharray="3 3" horizontal={false} />
 
                   <XAxis

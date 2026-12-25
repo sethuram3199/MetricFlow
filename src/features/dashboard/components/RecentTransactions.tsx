@@ -15,6 +15,11 @@ import {
 import { recentTransactions } from "../data/recentTransactions";
 import EmptyState from "../../../components/common/EmptyState";
 
+interface RecentTransactionsProps {
+  transactions: typeof recentTransactions;
+}
+
+
 const formatCurrency = (amount: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -33,7 +38,7 @@ const getStatusColor = (status: "Completed" | "Pending" | "Failed") => {
   }
 };
 
-const RecentTransactions = () => {
+const RecentTransactions = ({ transactions }: RecentTransactionsProps) => {
   return (
     <Card
       elevation={0}
@@ -68,14 +73,14 @@ const RecentTransactions = () => {
               </TableHead>
 
               <TableBody>
-                {recentTransactions.length === 0 ? (
+                {transactions.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={6} sx={{ borderBottom: 0 }}>
                       <EmptyState title="No transactions yet" description="Your recent orders will appear here." />
                     </TableCell>
                   </TableRow>
                 ) : (
-                  recentTransactions.map((transaction) => (
+                  transactions.map((transaction) => (
                     <TableRow
                       key={transaction.id}
                       hover

@@ -35,7 +35,11 @@ const getStatusColor = (status: string) => {
   }
 };
 
-const TopCustomersTable = () => {
+interface TopCustomersTableProps {
+  customers: typeof topCustomers;
+}
+
+const TopCustomersTable = ({ customers }: TopCustomersTableProps) => {
   return (
     <Card>
       <CardContent>
@@ -61,7 +65,7 @@ const TopCustomersTable = () => {
               </TableHead>
 
               <TableBody>
-                {topCustomers.map((customer) => (
+                {customers.map((customer) => (
                   <TableRow key={customer.id} hover>
                     <TableCell>
                       <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>

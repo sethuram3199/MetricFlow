@@ -8,6 +8,10 @@ import {
   CurrencyExchangeOutlined,
 } from "@mui/icons-material";
 
+interface KpiSectionProps {
+  metrics: typeof salesMetrics;
+}
+
 const icons = {
   "gross-sales": AttachMoneyOutlined,
   "net-sales": AccountBalanceWalletOutlined,
@@ -15,7 +19,7 @@ const icons = {
   refunds: CurrencyExchangeOutlined,
 };
 
-const SalesKpiSection = () => {
+const SalesKpiSection = ({ metrics }: KpiSectionProps) => {
   return (
     <Box
       sx={{
@@ -28,7 +32,7 @@ const SalesKpiSection = () => {
         gap: 2,
       }}
     >
-      {salesMetrics.map((metric) => (
+      {metrics.map((metric) => (
         <MetricCard key={metric.id} {...metric} icon={icons[metric.id as keyof typeof icons]} />
       ))}
     </Box>

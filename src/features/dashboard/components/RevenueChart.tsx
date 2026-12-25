@@ -19,13 +19,17 @@ import {
 } from "recharts";
 import { revenueData } from "../data/revenueData";
 
+interface RevenueChartProps {
+  data: typeof revenueData;
+}
+
 const formatCurrency = (value: number) =>
   `₹${new Intl.NumberFormat("en-IN", {
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(value)}`;
 
-const RevenueChart = () => {
+const RevenueChart = ({ data }: RevenueChartProps)  => {
   const theme = useTheme();
   const gradientId = useId().replace(/:/g, "");
 
@@ -53,7 +57,7 @@ const RevenueChart = () => {
           <Box sx={{ width: "100%", height: 300 }}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
-                data={revenueData}
+                data={data}
                 margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
               >
                 <defs>

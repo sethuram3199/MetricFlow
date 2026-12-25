@@ -13,7 +13,11 @@ import {
 } from "recharts";
 import { customerTypeData, customerSegmentData } from "../data/customerSegmentationData";
 
-const CustomerSegmentation = () => {
+interface CustomerSegmentationProps {
+  customerTypes: typeof customerTypeData;
+  customerSegments: typeof customerSegmentData;
+}
+const CustomerSegmentation = ({ customerTypes, customerSegments }: CustomerSegmentationProps) => {
   const theme = useTheme();
 
   const colors = [
@@ -56,7 +60,7 @@ const CustomerSegmentation = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
-                    data={customerTypeData}
+                    data={customerTypes}
                     dataKey="value"
                     nameKey="name"
                     cx="50%"
@@ -65,7 +69,7 @@ const CustomerSegmentation = () => {
                     outerRadius={100}
                     paddingAngle={4}
                   >
-                    {customerTypeData.map((entry, index) => (
+                    {customerTypes.map((entry, index) => (
                       <Cell key={entry.name} fill={colors[index]} />
                     ))}
                   </Pie>
@@ -76,7 +80,7 @@ const CustomerSegmentation = () => {
             </Box>
 
             <Stack spacing={1}>
-              {customerTypeData.map((item, index) => (
+              {customerTypes.map((item, index) => (
                 <Stack key={item.name} direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     <Box
@@ -117,7 +121,7 @@ const CustomerSegmentation = () => {
             <Box sx={{ width: "100%", height: 340, mt: 2 }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
-                  data={customerSegmentData}
+                  data={customerSegments}
                   layout="vertical"
                   margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
                 >
@@ -142,7 +146,7 @@ const CustomerSegmentation = () => {
                   <Tooltip contentStyle={tooltipStyle} />
 
                   <Bar dataKey="customers" name="Customers" radius={[0, 6, 6, 0]} barSize={28}>
-                    {customerSegmentData.map((entry, index) => (
+                    {customerSegments.map((entry, index) => (
                       <Cell key={entry.segment} fill={colors[index]} />
                     ))}
                   </Bar>

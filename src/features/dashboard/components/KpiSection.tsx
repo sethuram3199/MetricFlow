@@ -2,7 +2,11 @@ import { Box } from "@mui/material";
 import MetricCard from "./MetricCard";
 import { kpiMetrics } from "../data/kpiMetrics";
 
-const KpiSection = () => {
+interface KpiSectionProps {
+  metrics: typeof kpiMetrics;
+}
+
+const KpiSection = ({ metrics }: KpiSectionProps) => {
   return (
     <Box
       sx={{
@@ -15,7 +19,7 @@ const KpiSection = () => {
         gap: 2,
       }}
     >
-      {kpiMetrics.map((metric) => (
+      {metrics.map((metric) => (
         <MetricCard key={metric.id} {...metric} />
       ))}
     </Box>

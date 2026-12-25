@@ -8,6 +8,9 @@ import {
 import MetricCard from "../../dashboard/components/MetricCard";
 import { customerMetrics } from "../data/customerMetrics";
 
+interface CustomerKpiSectionProps {
+  metrics: typeof customerMetrics;
+}
 const icons = {
   "total-customers": GroupsOutlined,
   "new-customers": PersonAddAltOutlined,
@@ -15,7 +18,7 @@ const icons = {
   "customer-retention": LoyaltyOutlined,
 };
 
-const CustomerKpiSection = () => {
+const CustomerKpiSection = ({ metrics }: CustomerKpiSectionProps  ) => {
   return (
     <Box
       sx={{
@@ -28,7 +31,7 @@ const CustomerKpiSection = () => {
         gap: 2,
       }}
     >
-      {customerMetrics.map((metric) => (
+      {metrics.map((metric) => (
         <MetricCard
           key={metric.id}
           {...metric}

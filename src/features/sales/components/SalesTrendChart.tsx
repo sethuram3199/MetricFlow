@@ -19,13 +19,16 @@ import {
 } from "recharts";
 import { salesTrendData } from "../data/salesTrendData";
 
+interface SalesTrendChartProps {
+  data: typeof salesTrendData;
+}
 const formatCurrency = (value: number) =>
   `₹${new Intl.NumberFormat("en-IN", {
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(value)}`;
 
-const SalesTrendChart = () => {
+const SalesTrendChart = ({ data }: SalesTrendChartProps) => {
   const theme = useTheme();
 
   return (
@@ -51,7 +54,7 @@ const SalesTrendChart = () => {
           <Box sx={{ width: "100%", height: 340 }}>
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
-                data={salesTrendData}
+                data={data}
                 margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
               >
                 <CartesianGrid

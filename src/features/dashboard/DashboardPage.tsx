@@ -4,8 +4,20 @@ import KpiSection from "./components/KpiSection";
 import RevenueChart from "./components/RevenueChart";
 import OrdersChart from "./components/OrdersChart";
 import RecentTransactions from "./components/RecentTransactions";
+import {
+  useDashboardKpiMetrics,
+  useDashboardOrders,
+  useDashboardRecentTransactions,
+  useDashboardRevenue,
+} from "./hooks/useDashboardQueries";
+import ErrorState from "../../components/common/ErrorState";
+import LoadingState from "../../components/common/LoadingState";
 
 const DashboardPage = () => {
+  const kpiQuery = useDashboardKpiMetrics();
+  const revenueQuery = useDashboardRevenue();
+  const ordersQuery = useDashboardOrders();
+  const transactionsQuery = useDashboardRecentTransactions();
   return (
     <Box>
       <Stack spacing={3}>
@@ -32,8 +44,18 @@ const DashboardPage = () => {
           <DashboardToolbar />
         </Box>
 
-
-        <KpiSection />
+        {kpiQuery.isPending ? (
+          <LoadingState message="Loading metrics..." minHeight={120} />
+        ) : kpiQuery.isError ? (
+          <ErrorState
+            title="Unable to load metrics"
+            onRetry={() => {
+              void kpiQuery.refetch();
+            }}
+          />
+        ) : (
+          <KpiSection metrics={kpiQuery.data ?? []} />
+        )}
 
         <Box
           sx={{
@@ -45,11 +67,47 @@ const DashboardPage = () => {
             gap: 2,
           }}
         >
-          <RevenueChart />
-          <OrdersChart />
+          {revenueQuery.isPending ? (
+            <LoadingState message="Loading revenue..." minHeight={380} />
+          ) : revenueQuery.isError ? (
+            <ErrorState
+              title="Unable to load revenue"
+              onRetry={() => {
+                void revenueQuery.refetch();
+              }}
+              minHeight={380}
+            />
+          ) : (
+            <RevenueChart data={revenueQuery.data ?? []} />
+          )}
+
+          {ordersQuery.isPending ? (
+            <LoadingState message="Loading orders..." minHeight={380} />
+          ) : ordersQuery.isError ? (
+            <ErrorState
+              title="Unable to load orders"
+              onRetry={() => {
+                void ordersQuery.refetch();
+              }}
+              minHeight={380}
+            />
+          ) : (
+            <OrdersChart data={ordersQuery.data ?? []} />
+          )}
         </Box>
 
-        <RecentTransactions />
+        {transactionsQuery.isPending ? (
+          <LoadingState message="Loading transactions..." />
+        ) : transactionsQuery.isError ? (
+          <ErrorState
+            title="Unable to load transactions"
+            onRetry={() => {
+              void transactionsQuery.refetch();
+            }}
+          />
+        ) : (
+          <RecentTransactions transactions={transactionsQuery.data ?? []} />
+        )}
       </Stack>
     </Box>
   );

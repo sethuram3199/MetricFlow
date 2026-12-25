@@ -2,7 +2,11 @@ import { Box, Card, CardContent, Typography, useTheme } from "@mui/material";
 import { CartesianGrid, ComposedChart, Area, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { customerGrowthData } from "../data/customerGrowthData";
 
-const CustomerGrowthChart = () => {
+interface CustomerGrowthChartProps {
+  data: typeof customerGrowthData;
+}
+
+const CustomerGrowthChart = ({ data }: CustomerGrowthChartProps) => {
   const theme = useTheme();
 
   return (
@@ -19,7 +23,7 @@ const CustomerGrowthChart = () => {
 
         <Box sx={{ width: "100%", height: 340 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={customerGrowthData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+            <ComposedChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
               <CartesianGrid stroke={theme.palette.divider} strokeDasharray="3 3" vertical={false} />
 
               <XAxis

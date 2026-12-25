@@ -14,6 +14,10 @@ import {
 } from "@mui/material";
 import { topProducts } from "../data/topProducts";
 
+interface TopProductsTableProps {
+  products: typeof topProducts;
+}
+
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -21,7 +25,7 @@ const formatCurrency = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
-const TopProductsTable = () => {
+const TopProductsTable = ({ products }: TopProductsTableProps) => {
   return (
     <Card>
       <CardContent>
@@ -47,7 +51,7 @@ const TopProductsTable = () => {
               </TableHead>
 
               <TableBody>
-                {topProducts.map((product) => (
+                {products.map((product) => (
                   <TableRow key={product.id} hover>
                     <TableCell>
                       <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>

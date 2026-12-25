@@ -8,6 +8,9 @@ import {
 import MetricCard from "../../dashboard/components/MetricCard";
 import { transactionMetrics } from "../data/transactionMetrics";
 
+interface TransactionKpiSectionProps {
+  metrics: typeof transactionMetrics;
+}
 const icons = {
   "total-transactions": ReceiptLongOutlined,
   "successful-payments": CheckCircleOutlineOutlined,
@@ -15,7 +18,7 @@ const icons = {
   "failed-payments": ErrorOutlineOutlined,
 };
 
-const TransactionKpiSection = () => {
+const TransactionKpiSection = ({ metrics }: TransactionKpiSectionProps) => {
   return (
     <Box
       sx={{
@@ -28,7 +31,7 @@ const TransactionKpiSection = () => {
         gap: 2,
       }}
     >
-      {transactionMetrics.map((metric) => (
+      {metrics.map((metric) => (
         <MetricCard
           key={metric.id}
           {...metric}
