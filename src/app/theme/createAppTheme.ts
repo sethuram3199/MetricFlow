@@ -17,7 +17,7 @@ export const createAppTheme = (mode: "light" | "dark") => {
         primary: mode === "light" ? tokens.colors.neutral.gray900 : tokens.colors.neutral.gray50,
         secondary: mode === "light" ? tokens.colors.neutral.gray500 : tokens.colors.neutral.gray400,
       },
-      divider: mode === "light" ? tokens.colors.neutral.gray200 : tokens.colors.neutral.gray700,
+      divider: mode === "light" ? tokens.colors.neutral.gray300 : tokens.colors.neutral.gray700,
     },
 
     components: {
@@ -33,6 +33,7 @@ export const createAppTheme = (mode: "light" | "dark") => {
           },
         },
       },
+
       MuiCard: {
         styleOverrides: {
           root: {
@@ -43,15 +44,32 @@ export const createAppTheme = (mode: "light" | "dark") => {
           },
         },
       },
+
       MuiTextField: {
         defaultProps: {
           size: "small",
         },
       },
+
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
             borderRadius: 8,
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: "divider",
+            },
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: "text.secondary",
+            },
+          },
+        },
+      },
+
+      MuiTableCell: {
+        styleOverrides: {
+          root: {
+            borderBottom: "1px solid",
+            borderColor: "divider",
           },
         },
       },

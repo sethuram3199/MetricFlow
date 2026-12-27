@@ -17,7 +17,6 @@ const SalesPage = () => {
   return (
     <Box>
       <Stack spacing={3}>
-        {/* Sales Header */}
         <Box
           sx={{
             display: "flex",
@@ -28,13 +27,10 @@ const SalesPage = () => {
           }}
         >
           <Box>
-            <Typography variant="h4" sx={{ fontWeight: 600 }}>
-              Sales Analytics
-            </Typography>
-
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               Analyze revenue, sales trends and product performance.
             </Typography>
+
           </Box>
 
           <DashboardToolbar />

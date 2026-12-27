@@ -31,16 +31,22 @@ const MetricCard = ({ title, value, change, description, icon: Icon }: MetricCar
             </Typography>
 
             <Box
-              sx={{
-                width: 40,
-                height: 40,
-                borderRadius: 2,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                bgcolor: "action.hover",
-                color: "primary.main",
-              }}
+sx={(theme) => ({
+  width: 40,
+  height: 40,
+  borderRadius: 2,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  bgcolor:
+    theme.palette.mode === "dark"
+      ? "rgba(99, 102, 241, 0.20)"
+      : "rgba(99, 102, 241, 0.10)",
+  color:
+    theme.palette.mode === "dark"
+      ? theme.palette.primary.light
+      : theme.palette.primary.main,
+})}
             >
               <Icon fontSize="medium" />
             </Box>

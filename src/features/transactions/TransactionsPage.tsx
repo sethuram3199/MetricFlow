@@ -67,13 +67,10 @@ const TransactionsPage = () => {
           }}
         >
           <Box>
-            <Typography variant="h4" sx={{ fontWeight: 600 }}>
-              Transactions
-            </Typography>
-
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               Monitor payments, transaction activity and payment statuses.
             </Typography>
+
           </Box>
 
           <DashboardToolbar />

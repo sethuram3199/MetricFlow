@@ -32,13 +32,10 @@ const CustomersPage = () => {
           }}
         >
           <Box>
-            <Typography variant="h4" sx={{ fontWeight: 600 }}>
-              Customer Analytics
-            </Typography>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
+              Customer AnalyticsUnderstand customer growth, retention and purchasing behavior.
+              </Typography>
 
-            <Typography variant="body2" color="text.secondary">
-              Understand customer growth, retention and purchasing behavior.
-            </Typography>
           </Box>
 
           <DashboardToolbar />

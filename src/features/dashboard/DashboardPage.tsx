@@ -32,13 +32,10 @@ const DashboardPage = () => {
           }}
         >
           <Box>
-            <Typography variant="h4" sx={{ fontWeight: 600 }}>
-              Dashboard
-            </Typography>
-
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               Monitor your store's performance and key metrics.
             </Typography>
+
           </Box>
 
           <DashboardToolbar />
@@ -65,6 +62,11 @@ const DashboardPage = () => {
               lg: "repeat(2, minmax(0, 1fr))",
             },
             gap: 2,
+            alignItems: "stretch",
+            "& > *": {
+              minWidth: 0,
+              minHeight: 412,
+            },
           }}
         >
           {revenueQuery.isPending ? (
